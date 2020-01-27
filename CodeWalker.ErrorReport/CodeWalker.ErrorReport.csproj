@@ -7,7 +7,7 @@
     <ProjectGuid>{47A2C383-99B4-4447-94D9-0685E6D7E2DA}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>CodeWalker.ErrorReport</RootNamespace>
-    <AssemblyName>CodeWalker.ErrorReport</AssemblyName>
+    <AssemblyName>CodeWalker Error Report Tool</AssemblyName>
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
