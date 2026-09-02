@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "rust/sharpdx-math",
+    "rust/winforms",
+    "rust/dockpanel",
+    "rust/fctb",
+    "rust/codewalker-core",
+    "rust/codewalker-winforms",
+    "rust/codewalker",
+    "rust/codewalker-modmanager",
+    "rust/codewalker-errorreport",
+    "rust/codewalker-peds",
+    "rust/codewalker-vehicles",
+    "rust/codewalker-rpfexplorer",
+    "rust/codewalker-gen9converter",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/VIRUXE/CodeWalker"
+
+[workspace.dependencies]
+windows = "0.62"
+windows-sys = "0.61"
+sharpdx-math = { path = "rust/sharpdx-math" }
+winforms = { path = "rust/winforms" }
+dockpanel = { path = "rust/dockpanel" }
+fctb = { path = "rust/fctb" }
+codewalker-core = { path = "rust/codewalker-core" }
+codewalker-winforms = { path = "rust/codewalker-winforms" }
+codewalker = { path = "rust/codewalker" }
+
+[profile.release]
+opt-level = 3
+debug = 1
+codegen-units = 4
+lto = "thin"
+panic = "unwind"
+
+[profile.dev]
+opt-level = 1

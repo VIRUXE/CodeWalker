@@ -1,0 +1,7 @@
+# CodeWalker is a Windows-only application (Win32 + Direct3D 11).
+# The MSVC target is the default so `cargo check` / `cargo build` do the
+# right thing without extra flags. Cross-checking from Linux works with
+# `cargo check` (no linker needed); producing binaries requires a Windows
+# host with the MSVC build tools installed.
+[build]
+target = "x86_64-pc-windows-msvc"

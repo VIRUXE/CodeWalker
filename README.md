@@ -3,6 +3,14 @@
     This program is for viewing the contents of GTAV RPF archives.
 </div>
 
+## Rust port
+
+This fork is porting CodeWalker to Rust, one C# file at a time, Windows only,
+with the same UI. The Rust workspace lives in `rust/` and builds with
+`cargo build --release` from the repository root. See
+[docs/rust-port/README.md](docs/rust-port/README.md) for the layout, build
+instructions and current status. The C# projects below remain the reference.
+
 ## Requirements:
 - PC version of GTA:V;
 - 4GB RAM (8+ recommended);
