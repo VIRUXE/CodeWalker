@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
 members = [
-    "rust/sharpdx-math",
-    "rust/winforms",
+    "rust/cw-math",
+    "rust/cw-controls",
     "rust/dockpanel",
     "rust/fctb",
     "rust/codewalker-core",
@@ -24,10 +24,23 @@ license = "MIT"
 repository = "https://github.com/VIRUXE/CodeWalker"
 
 [workspace.dependencies]
+# UI: native Windows controls through native-windows-gui.
+nwg = { package = "native-windows-gui", version = "1.0.13", features = ["all"] }
+nwd = { package = "native-windows-derive", version = "1.0.5" }
+# Direct3D 11, DXGI, XInput, XAudio2, WIC and the Win32 bits nwg does not cover.
 windows = "0.62"
-windows-sys = "0.61"
-sharpdx-math = { path = "rust/sharpdx-math" }
-winforms = { path = "rust/winforms" }
+# Math: glam, plus the shapes and helpers CodeWalker needs that glam lacks.
+glam = { version = "0.33", features = ["approx"] }
+# Formats and codecs, in place of the .NET BCL.
+flate2 = "1"
+aes = "0.8"
+sha1 = "0.10"
+half = "2"
+quick-xml = "0.37"
+indexmap = "2"
+
+cw-math = { path = "rust/cw-math" }
+cw-controls = { path = "rust/cw-controls" }
 dockpanel = { path = "rust/dockpanel" }
 fctb = { path = "rust/fctb" }
 codewalker-core = { path = "rust/codewalker-core" }

@@ -7,8 +7,8 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"] }
-winforms = { workspace = true }
+nwg = { workspace = true }
+nwd = { workspace = true }
 codewalker-core = { workspace = true }
 codewalker-winforms = { workspace = true }
 

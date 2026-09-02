@@ -7,5 +7,12 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-sharpdx-math = { workspace = true }
+cw-math = { workspace = true }
+glam = { workspace = true }
+flate2 = { workspace = true }
+aes = { workspace = true }
+sha1 = { workspace = true }
+half = { workspace = true }
+quick-xml = { workspace = true }
+indexmap = { workspace = true }
 
