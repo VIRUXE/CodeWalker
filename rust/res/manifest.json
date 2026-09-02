@@ -1,0 +1,967 @@
+{
+ "CodeWalker.ErrorReport/ReportForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker.ModManager/ModManagerForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker.ModManager/SelectFolderForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/ExploreForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/CodeWalker/ExploreForm/this.Icon.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/ExploreForm.resx::BackButton.Image": {
+  "bytes": 312,
+  "file": "rust/res/CodeWalker/ExploreForm/BackButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditCopyMenu.Image": {
+  "bytes": 230,
+  "file": "rust/res/shared/EditCopyMenu.Image-9364c227.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditDeleteMenu.Image": {
+  "bytes": 437,
+  "file": "rust/res/CodeWalker/ExploreForm/EditDeleteMenu.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditExportXmlMenu.Image": {
+  "bytes": 260,
+  "file": "rust/res/shared/EditExportXmlMenu.Image-e68c1bab.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditExtractRawMenu.Image": {
+  "bytes": 265,
+  "file": "rust/res/shared/EditExtractRawMenu.Image-72ad7efb.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditImportRawMenu.Image": {
+  "bytes": 252,
+  "file": "rust/res/shared/EditImportRawMenu.Image-0e3cef62.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditImportXmlMenu.Image": {
+  "bytes": 243,
+  "file": "rust/res/shared/EditImportXmlMenu.Image-40026166.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditModeButton.Image": {
+  "bytes": 501,
+  "file": "rust/res/CodeWalker/ExploreForm/EditModeButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditRenameMenu.Image": {
+  "bytes": 174,
+  "file": "rust/res/shared/EditRenameMenu.Image-9c82d585.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditViewHexMenu.Image": {
+  "bytes": 199,
+  "file": "rust/res/shared/EditViewHexMenu.Image-446d6dc8.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::EditViewMenu.Image": {
+  "bytes": 351,
+  "file": "rust/res/shared/EditViewMenu.Image-d2f99d6c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::FileImageList16.ImageStream": {
+  "bytes": 8351,
+  "file": "rust/res/CodeWalker/ExploreForm/FileImageList16.ImageStream.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/ExploreForm.resx::ForwardButton.Image": {
+  "bytes": 307,
+  "file": "rust/res/CodeWalker/ExploreForm/ForwardButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::GoButton.Image": {
+  "bytes": 185,
+  "file": "rust/res/CodeWalker/ExploreForm/GoButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextCopyMenu.Image": {
+  "bytes": 230,
+  "file": "rust/res/shared/EditCopyMenu.Image-9364c227.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextDeleteMenu.Image": {
+  "bytes": 477,
+  "file": "rust/res/CodeWalker/ExploreForm/ListContextDeleteMenu.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextExportXmlMenu.Image": {
+  "bytes": 260,
+  "file": "rust/res/shared/EditExportXmlMenu.Image-e68c1bab.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextExtractRawMenu.Image": {
+  "bytes": 265,
+  "file": "rust/res/shared/EditExtractRawMenu.Image-72ad7efb.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextImportRawMenu.Image": {
+  "bytes": 252,
+  "file": "rust/res/shared/EditImportRawMenu.Image-0e3cef62.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextImportXmlMenu.Image": {
+  "bytes": 243,
+  "file": "rust/res/shared/EditImportXmlMenu.Image-40026166.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextRenameMenu.Image": {
+  "bytes": 174,
+  "file": "rust/res/shared/EditRenameMenu.Image-9c82d585.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextViewHexMenu.Image": {
+  "bytes": 199,
+  "file": "rust/res/shared/EditViewHexMenu.Image-446d6dc8.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::ListContextViewMenu.Image": {
+  "bytes": 351,
+  "file": "rust/res/shared/EditViewMenu.Image-d2f99d6c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::RefreshButton.Image": {
+  "bytes": 360,
+  "file": "rust/res/CodeWalker/ExploreForm/RefreshButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::SearchButton.Image": {
+  "bytes": 320,
+  "file": "rust/res/CodeWalker/ExploreForm/SearchButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::SearchFilterButton.Image": {
+  "bytes": 256,
+  "file": "rust/res/CodeWalker/ExploreForm/SearchFilterButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::SearchGlobalButton.Image": {
+  "bytes": 305,
+  "file": "rust/res/CodeWalker/ExploreForm/SearchGlobalButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::TreeContextCopyPathMenu.Image": {
+  "bytes": 230,
+  "file": "rust/res/shared/EditCopyMenu.Image-9364c227.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::TreeContextWinExplorerMenu.Image": {
+  "bytes": 273,
+  "file": "rust/res/CodeWalker/ExploreForm/TreeContextWinExplorerMenu.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::UpButton.Image": {
+  "bytes": 234,
+  "file": "rust/res/CodeWalker/ExploreForm/UpButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::pictureBox1.Image": {
+  "bytes": 249,
+  "file": "rust/res/CodeWalker/ExploreForm/pictureBox1.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/ExploreForm.resx::pictureBox2.Image": {
+  "bytes": 275,
+  "file": "rust/res/CodeWalker/ExploreForm/pictureBox2.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/AwcForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/AwcForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-f9aa5204.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/FxcForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/FxcForm.resx::ShaderTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/ShaderTextBox.ServiceColors-7410e81b.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/FxcForm.resx::TechniqueTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/ShaderTextBox.ServiceColors-7410e81b.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/GenericForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/HexForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/MetaForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/MetaForm.resx::NewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/MetaForm.resx::OpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/MetaForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/MetaForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-d7c679de.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/ModelForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/ModelForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::SaveMenuButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarLightEditorButton.Image": {
+  "bytes": 393,
+  "file": "rust/res/CodeWalker/ModelForm/ToolbarLightEditorButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarMaterialEditorButton.Image": {
+  "bytes": 795,
+  "file": "rust/res/CodeWalker/ModelForm/ToolbarMaterialEditorButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarMoveButton.Image": {
+  "bytes": 278,
+  "file": "rust/res/shared/ToolbarMoveButton.Image-b00b1bbd.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarRotateButton.Image": {
+  "bytes": 444,
+  "file": "rust/res/shared/ToolbarRotateButton.Image-4aa190ab.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarScaleButton.Image": {
+  "bytes": 227,
+  "file": "rust/res/shared/ToolbarScaleButton.Image-565aa949.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelForm.resx::ToolbarTextureEditorButton.Image": {
+  "bytes": 290,
+  "file": "rust/res/CodeWalker/ModelForm/ToolbarTextureEditorButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelLightForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/ModelLightForm.resx::MoveMenuItem.Image": {
+  "bytes": 265,
+  "file": "rust/res/CodeWalker/ModelLightForm/MoveMenuItem.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelLightForm.resx::RotateMenuItem.Image": {
+  "bytes": 431,
+  "file": "rust/res/CodeWalker/ModelLightForm/RotateMenuItem.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelLightForm.resx::ScaleMenuItem.Image": {
+  "bytes": 214,
+  "file": "rust/res/CodeWalker/ModelLightForm/ScaleMenuItem.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/ModelMatForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/RelForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/RelForm.resx::NewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/RelForm.resx::OpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/RelForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/RelForm.resx::SynthTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-f9aa5204.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/RelForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-f9aa5204.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/TextForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/TextForm.resx::MainTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/CodeWalker/TextForm/MainTextBox.ServiceColors.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/TextForm.resx::NewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/TextForm.resx::OpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/TextForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/XmlForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/XmlForm.resx::NewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/XmlForm.resx::OpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/XmlForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/XmlForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-d7c679de.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/YcdForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/YcdForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-f9aa5204.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Forms/YtdForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/YtdForm.resx::FileSaveAllTexturesMenu.Image": {
+  "bytes": 212,
+  "file": "rust/res/shared/FileSaveAllTexturesMenu.Image-e579e945.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::FileSaveMenu.Image": {
+  "bytes": 178,
+  "file": "rust/res/shared/FileSaveMenu.Image-664ade83.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::NewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::OpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::SaveButton.Image": {
+  "bytes": 193,
+  "file": "rust/res/shared/SaveButton.Image-a7565655.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::SelTexturePanel.BackgroundImage": {
+  "bytes": 1154,
+  "file": "rust/res/CodeWalker/YtdForm/SelTexturePanel.BackgroundImage.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::ToolbarSaveAllTexturesMenu.Image": {
+  "bytes": 212,
+  "file": "rust/res/shared/FileSaveAllTexturesMenu.Image-e579e945.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YtdForm.resx::ToolbarSaveMenu.Image": {
+  "bytes": 178,
+  "file": "rust/res/shared/FileSaveMenu.Image-664ade83.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Forms/YvrForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Forms/YwrForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/MenuForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/PedsForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CWPeds.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioAmbientRulePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioAmbientZoneListPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioAmbientZonePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioFilePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioInteriorPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioInteriorRoomPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioStaticEmitterListPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditAudioStaticEmitterPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditMultiPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditProjectManifestPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditProjectManifestPanel.resx::ProjectManifestTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/CodeWalker/EditProjectManifestPanel/ProjectManifestTextBox.ServiceColors.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Project/Panels/EditProjectPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditScenarioNodePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditScenarioYmtPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditTrainNodePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditTrainTrackPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYbnBoundPolyPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYbnBoundVertexPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYbnBoundsPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYbnPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapBoxOccluderPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapCarGenPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapEntityPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapGrassPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapLodLightPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapOccludeModelPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYmapPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYndNodePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYndPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYnvPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYnvPointPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYnvPolyPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYnvPortalPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYtypArchetypePanel.resx::$this.Icon": {
+  "bytes": 894,
+  "file": "rust/res/CodeWalker/EditYtypArchetypePanel/this.Icon.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYtypMloEntSetPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYtypMloPortalPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYtypMloRoomPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/EditYtypPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/GenerateLODLightsPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/GenerateNavMeshPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/ProjectExplorerPanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/Panels/WelcomePanel.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/ProjectForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Project/ProjectForm.resx::ToolbarNewButton.Image": {
+  "bytes": 247,
+  "file": "rust/res/CodeWalker/ProjectForm/ToolbarNewButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Project/ProjectForm.resx::ToolbarOpenButton.Image": {
+  "bytes": 371,
+  "file": "rust/res/CodeWalker/ProjectForm/ToolbarOpenButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Project/ProjectForm.resx::ToolbarSaveAllButton.Image": {
+  "bytes": 236,
+  "file": "rust/res/CodeWalker/ProjectForm/ToolbarSaveAllButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Project/ProjectForm.resx::ToolbarSaveButton.Image": {
+  "bytes": 188,
+  "file": "rust/res/CodeWalker/ProjectForm/ToolbarSaveButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/Tools/AboutForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/AudioExplorerForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/AudioExplorerForm.resx::XmlTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/shared/XmlTextBox.ServiceColors-f9aa5204.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/Tools/BinarySearchForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/BrowseForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ConvertAssetsForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ExtractKeysForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ExtractRawForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ExtractScriptsForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ExtractShadersForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ExtractTexForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/ImportFbxForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/JenkGenForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Tools/JenkIndForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Utils/ColourPickerForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CW.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Utils/KeyBindForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Utils/SelectFolderForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Utils/TextInputForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/Utils/TextInputForm.resx::MainTextBox.ServiceColors": {
+  "bytes": 838,
+  "file": "rust/res/CodeWalker/TextInputForm/MainTextBox.ServiceColors.bin",
+  "kind": "BinaryFormatter"
+ },
+ "CodeWalker/VehicleForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "CodeWalker/Resources/CWVehicles.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/World/CutsceneForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/World/SettingsForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/World/StatisticsForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/World/WorldInfoForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/World/WorldSearchForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/WorldForm.resx::$this.Icon": {
+  "bytes": 17006,
+  "file": "rust/res/shared/this.Icon-ba5dd697.ico",
+  "kind": "System.Drawing.Icon"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarAddItemButton.Image": {
+  "bytes": 340,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarAddItemButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarCameraMapViewButton.Image": {
+  "bytes": 429,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarCameraMapViewButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarCameraModeButton.Image": {
+  "bytes": 410,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarCameraModeButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarCameraOrthographicButton.Image": {
+  "bytes": 411,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarCameraOrthographicButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarCameraPerspectiveButton.Image": {
+  "bytes": 429,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarCameraPerspectiveButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarCopyButton.Image": {
+  "bytes": 260,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarCopyButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarDeleteItemButton.Image": {
+  "bytes": 477,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarDeleteItemButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarInfoWindowButton.Image": {
+  "bytes": 189,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarInfoWindowButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarMoveButton.Image": {
+  "bytes": 278,
+  "file": "rust/res/shared/ToolbarMoveButton.Image-b00b1bbd.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarNewButton.Image": {
+  "bytes": 303,
+  "file": "rust/res/shared/NewButton.Image-83b5e09c.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarObjectSpaceButton.Image": {
+  "bytes": 210,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarObjectSpaceButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarOpenButton.Image": {
+  "bytes": 391,
+  "file": "rust/res/shared/OpenButton.Image-7f8ae876.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarPasteButton.Image": {
+  "bytes": 245,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarPasteButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarProjectWindowButton.Image": {
+  "bytes": 622,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarProjectWindowButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarRedoButton.Image": {
+  "bytes": 395,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarRedoButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarRotateButton.Image": {
+  "bytes": 444,
+  "file": "rust/res/shared/ToolbarRotateButton.Image-4aa190ab.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSaveAllButton.Image": {
+  "bytes": 225,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSaveAllButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSaveButton.Image": {
+  "bytes": 188,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSaveButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarScaleButton.Image": {
+  "bytes": 227,
+  "file": "rust/res/shared/ToolbarScaleButton.Image-565aa949.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSelectButton.Image": {
+  "bytes": 252,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSelectButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSnapButton.Image": {
+  "bytes": 280,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSnapButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSnapToGridButton.Image": {
+  "bytes": 220,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSnapToGridButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSnapToGroundButton.Image": {
+  "bytes": 314,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSnapToGroundButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarSnapToGroundGridButton.Image": {
+  "bytes": 313,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarSnapToGroundGridButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarTransformSpaceButton.Image": {
+  "bytes": 223,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarTransformSpaceButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarUndoButton.Image": {
+  "bytes": 394,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarUndoButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ },
+ "CodeWalker/WorldForm.resx::ToolbarWorldSpaceButton.Image": {
+  "bytes": 406,
+  "file": "rust/res/CodeWalker/WorldForm/ToolbarWorldSpaceButton.Image.png",
+  "kind": "System.Drawing.Bitmap"
+ }
+}
