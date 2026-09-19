@@ -105,6 +105,15 @@ namespace CodeWalker.World
                 DefaultWidget.Rotation = value;
             }
         }
+        public void SetDisplayRotation(Quaternion q)
+        {
+            //updates the widget's displayed rotation without touching PositionWidget.Rotation,
+            //which is used as the drag axis frame during a position drag and must not be rewritten
+            //mid-drag (that would rotate the drag plane out from under DragStartVec).
+            RotationWidget.Rotation = q;
+            ScaleWidget.Rotation = q;
+            DefaultWidget.Rotation = q;
+        }
         public Vector3 Scale
         {
             get { return ScaleWidget.Scale; }
@@ -671,8 +680,13 @@ namespace CodeWalker.World
 
         private float SnapAngle(float a)
         {
-            if (SnapAngleDegrees <= 0.0f) return a;
-            float snaprad = SnapAngleDegrees * 0.0174532925f;
+            return SnapAngle(a, SnapAngleDegrees);
+        }
+
+        public static float SnapAngle(float a, float snapDegrees)
+        {
+            if (snapDegrees <= 0.0f) return a;
+            float snaprad = snapDegrees * 0.0174532925f;
             float ahalf = a + (snaprad * 0.5f);
             float mod = ahalf % snaprad;
             float snapped = ahalf - mod;

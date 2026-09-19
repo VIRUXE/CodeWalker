@@ -163,6 +163,41 @@ namespace CodeWalker.Project
         }
     }
 
+    public class CompositeUndoStep : UndoStep
+    {
+        //combines several undo steps (eg a position + rotation change from surface snapping) into
+        //a single undo/redo entry. Redo applies the steps in order; Undo reverses that order.
+        private readonly UndoStep[] Steps;
+        private readonly string Label;
+
+        public CompositeUndoStep(string label, params UndoStep[] steps)
+        {
+            Label = label;
+            Steps = steps?.Where(s => s != null).ToArray() ?? new UndoStep[0];
+        }
+
+        public override void Undo(WorldForm wf, ref MapSelection sel)
+        {
+            for (int i = Steps.Length - 1; i >= 0; i--)
+            {
+                Steps[i].Undo(wf, ref sel);
+            }
+        }
+
+        public override void Redo(WorldForm wf, ref MapSelection sel)
+        {
+            for (int i = 0; i < Steps.Length; i++)
+            {
+                Steps[i].Redo(wf, ref sel);
+            }
+        }
+
+        public override string ToString()
+        {
+            return Label ?? string.Join(" + ", Steps.Select(s => s.ToString()));
+        }
+    }
+
 
 
     public class EntityPositionUndoStep : UndoStep
