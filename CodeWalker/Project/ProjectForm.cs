@@ -7596,6 +7596,45 @@ namespace CodeWalker.Project
 
         }
 
+        public void RaycastProjectEntities(Space space, ref Ray ray, ref SpaceRayIntersectResult res, YmapEntityDef exclude)
+        {
+            //project ymap entities aren't in the game's space broadphase (only ydr/ydd/yft/ytd get
+            //overridden there), so raycasts against them (eg for surface snapping) need to be done
+            //separately here.
+            lock (projectsyncroot)
+            {
+                if (CurrentProjectFile == null) return;
+
+                for (int i = 0; i < CurrentProjectFile.YmapFiles.Count; i++)
+                {
+                    var ymap = CurrentProjectFile.YmapFiles[i];
+                    if (!ymap.Loaded || (ymap.AllEntities == null)) continue;
+
+                    for (int e = 0; e < ymap.AllEntities.Length; e++)
+                    {
+                        var ent = ymap.AllEntities[e];
+                        if (ent == exclude) continue;
+                        if (ent.Archetype == null) continue;
+
+                        var box = new BoundingBox(ent.BBMin, ent.BBMax);
+                        if (!ray.Intersects(ref box, out float boxhitdisttest)) continue;
+                        if (boxhitdisttest > res.HitDist) continue; //already a closer hit
+
+                        if (ent.IsMlo)
+                        {
+                            var ihit = space.RayIntersectInterior(ref ray, ent, res.HitDist, exclude);
+                            res.TryUpdate(ref ihit);
+                        }
+                        else
+                        {
+                            var ehit = space.RayIntersectEntity(ref ray, ent, res.HitDist);
+                            res.TryUpdate(ref ehit);
+                        }
+                    }
+                }
+            }
+        }
+
         public MloInstanceData TryGetMloInstance(MloArchetype arch)
         {
             lock (projectsyncroot)

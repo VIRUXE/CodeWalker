@@ -1238,7 +1238,7 @@ namespace CodeWalker.World
         }
 
 
-        public SpaceRayIntersectResult RayIntersect(Ray ray, float maxdist = float.MaxValue, bool[] layers = null)
+        public SpaceRayIntersectResult RayIntersect(Ray ray, float maxdist = float.MaxValue, bool[] layers = null, YmapEntityDef exclude = null)
         {
             var res = new SpaceRayIntersectResult();
             if (GameFileCache == null) return res;
@@ -1312,6 +1312,9 @@ namespace CodeWalker.World
                             if (!EntityCollisionsEnabled(ent))
                             { continue; }
 
+                            if (ent == exclude)
+                            { continue; }
+
                             box.Minimum = ent.BBMin;
                             box.Maximum = ent.BBMax;
                             if (ray.Intersects(ref box, out boxhitdisttest))
@@ -1321,7 +1324,7 @@ namespace CodeWalker.World
 
                                 if (ent.IsMlo)
                                 {
-                                    var ihit = RayIntersectInterior(ref ray, ent, res.HitDist);
+                                    var ihit = RayIntersectInterior(ref ray, ent, res.HitDist, exclude);
                                     res.TryUpdate(ref ihit);
                                 }
                                 else
@@ -1407,7 +1410,7 @@ namespace CodeWalker.World
 
             return res;
         }
-        public SpaceRayIntersectResult RayIntersectInterior(ref Ray ray, YmapEntityDef mlo, float maxdist = float.MaxValue)
+        public SpaceRayIntersectResult RayIntersectInterior(ref Ray ray, YmapEntityDef mlo, float maxdist = float.MaxValue, YmapEntityDef exclude = null)
         {
             var res = new SpaceRayIntersectResult();
             res.HitDist = maxdist;
@@ -1423,7 +1426,7 @@ namespace CodeWalker.World
 
             var hash = mlo.Archetype.Hash;
             var ybn = GameFileCache.GetYbn(hash);
-            if ((ybn != null) && (ybn.Loaded))
+            if ((ybn != null) && (ybn.Loaded) && (mlo != exclude))
             {
                 var ihit = ybn.Bounds.RayIntersect(ref iray, res.HitDist);
                 if (ihit.Hit)
@@ -1453,6 +1456,9 @@ namespace CodeWalker.World
                     if (!EntityCollisionsEnabled(intent))
                     { continue; }
 
+                    if (intent == exclude)
+                    { continue; }
+
                     box.Minimum = intent.BBMin;
                     box.Maximum = intent.BBMax;
                     if (ray.Intersects(ref box, out boxhitdisttest))
@@ -1479,6 +1485,9 @@ namespace CodeWalker.World
                         if (intent.Archetype == null) continue; //missing archetype...
 
                         if (!EntityCollisionsEnabled(intent))
+                        { continue; }
+
+                        if (intent == exclude)
                         { continue; }
 
                         box.Minimum = intent.BBMin;
