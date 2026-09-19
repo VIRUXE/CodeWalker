@@ -188,6 +188,17 @@ namespace CodeWalker
         WorldSnapMode SnapMode = WorldSnapMode.None;
         WorldSnapMode SnapModePrev = WorldSnapMode.Ground;//also the default snap mode
         float SnapGridSize = 1.0f;
+        bool SurfaceSnapRotated = false; //true when the current drag has applied a surface-snap rotation
+        Quaternion SurfaceSnapStartOrientation = Quaternion.Identity; //widget rotation at the start of the current drag
+
+        private WorldSnapMode SnapModeEffective //holding Alt temporarily inverts the current snap mode
+        {
+            get
+            {
+                if (!Input.AltPressed) return SnapMode;
+                return (SnapMode == WorldSnapMode.None) ? SnapModePrev : WorldSnapMode.None;
+            }
+        }
 
 
         public bool EditEntityPivot { get; set; } = false;
@@ -1739,12 +1750,13 @@ namespace CodeWalker
         private Vector3 SnapPosition(Vector3 p)
         {
             Vector3 gpos = (p / SnapGridSize).Round() * SnapGridSize;
-            switch (SnapMode)
+            switch (SnapModeEffective)
             {
                 case WorldSnapMode.Grid:
                     p = gpos;
                     break;
                 case WorldSnapMode.Ground:
+                case WorldSnapMode.Surface: //fallback for when the full surface snap can't apply (see TrySurfaceSnapDrag)
                     p = GetGroundPoint(p);
                     break;
                 case WorldSnapMode.Hybrid:
@@ -1754,10 +1766,137 @@ namespace CodeWalker
             return p;
         }
 
+        private bool TrySurfaceSnapDrag()
+        {
+            //called from Widget_OnPositionChange while dragging the position widget with surface
+            //snap active. Raycasts the mouse into the world (ignoring the dragged entity), and if it
+            //hits something, aligns the entity's +Z to the hit normal (preserving yaw) and places its
+            //base on the hit surface. Returns true if it fully handled the position change.
+
+            if (SnapModeEffective != WorldSnapMode.Surface) return false;
+            if (!(Widget is TransformWidget tw) || (tw.Mode != WidgetMode.Position) || !tw.IsDragging) return false;
+            if (EditEntityPivot) return false; //aligning the pivot frame while the mesh stays put would be confusing
+            if (SelectedItem.MultipleSelectionItems != null) return false; //multi-select: fall back to plain ground snap
+            var ent = SelectedItem.EntityDef;
+            if (ent == null) return false;
+
+            Ray mray = new Ray();
+            mray.Position = camera.MouseRay.Position + camera.Position;
+            mray.Direction = camera.MouseRay.Direction;
+
+            var hit = RaycastExcluding(mray, ent);
+            if (!hit.Hit) return false; //includes the streaming-incomplete case; leave the object where the plain drag put it
+
+            if (!TryGetSurfaceSnap(ent, SurfaceSnapStartOrientation, mray.Direction, ref hit, out Vector3 pos, out Quaternion ori))
+            {
+                return false;
+            }
+
+            SelectedItem.SetRotation(ori, false); //rotation first: SetOrientationFromWidget re-derives position from the pivot
+            SelectedItem.SetPosition(pos, false);
+            SelectedItem.UpdateGraphics(this);
+
+            Widget.SetDisplayRotation(ori); //don't touch PositionWidget.Rotation mid-drag - it's the drag axis frame
+
+            SurfaceSnapRotated = true;
+
+            if (ProjectForm != null)
+            {
+                ProjectForm.OnWorldSelectionModified(SelectedItem);
+            }
+
+            return true;
+        }
+
+        private bool TryGetSurfaceSnap(YmapEntityDef ent, Quaternion startWidgetOri, Vector3 rayDir, ref SpaceRayIntersectResult hit, out Vector3 pos, out Quaternion ori)
+        {
+            pos = Vector3.Zero;
+            ori = Quaternion.Identity;
+
+            if (hit.HitDist < 0.01f) return false; //likely the ray started inside the hit bounds - normal is unreliable
+
+            var n = hit.Normal;
+            if (n.LengthSquared() < 1e-8f) return false; //no usable normal
+            n = Vector3.Normalize(n);
+            if (Vector3.Dot(n, rayDir) > 0.0f) n = -n; //make sure it faces back toward the ray origin
+
+            //shortest-arc rotation from the object's current up vector to the surface normal.
+            //this is, by construction, the rotation that introduces no spin about n - ie it preserves yaw.
+            var up = startWidgetOri.Multiply(Vector3.UnitZ);
+            var c = Vector3.Dot(up, n);
+            Quaternion qalign;
+            if (c > 0.99999f)
+            {
+                qalign = Quaternion.Identity;
+            }
+            else if (c < -0.99999f)
+            {
+                var axis = Vector3.Normalize(up.GetPerpVec());
+                qalign = Quaternion.RotationAxis(axis, MathUtil.Pi);
+            }
+            else
+            {
+                var axis = Vector3.Cross(up, n);
+                qalign = Quaternion.Normalize(new Quaternion(axis.X, axis.Y, axis.Z, 1.0f + c));
+            }
+            ori = Quaternion.Normalize(Quaternion.Multiply(qalign, startWidgetOri));
+
+            //snap the residual yaw (rotation about n) to the configured angle increments, if any
+            float snapdeg = Widget.SnapAngleDegrees;
+            if (snapdeg > 0.0f)
+            {
+                var refv = (Math.Abs(Vector3.Dot(n, Vector3.UnitZ)) > 0.99f) ? Vector3.UnitY : Vector3.UnitZ;
+                var t0v = refv - n * Vector3.Dot(refv, n);
+                if (t0v.LengthSquared() > 1e-8f)
+                {
+                    var t0 = Vector3.Normalize(t0v);
+                    var fv = ori.Multiply(Vector3.UnitY) - n * Vector3.Dot(ori.Multiply(Vector3.UnitY), n);
+                    if (fv.LengthSquared() > 1e-8f)
+                    {
+                        var f = Vector3.Normalize(fv);
+                        float yaw = (float)Math.Atan2(Vector3.Dot(Vector3.Cross(t0, f), n), Vector3.Dot(t0, f));
+                        float snapped = RotationWidget.SnapAngle(yaw, snapdeg);
+                        ori = Quaternion.Normalize(Quaternion.Multiply(Quaternion.RotationAxis(n, snapped - yaw), ori));
+                    }
+                }
+            }
+
+            float offset = GetBaseOffsetAlongNormal(ent, ori, n);
+            pos = hit.Position + n * offset;
+
+            return true;
+        }
+
+        private float GetBaseOffsetAlongNormal(YmapEntityDef ent, Quaternion ori, Vector3 n)
+        {
+            var arch = ent?.Archetype;
+            if (arch == null) return 0.0f; //archetype not streamed in yet - just place the pivot at the hit point
+
+            Vector3 bbmin = arch.BBMin;
+            Vector3 bbmax = arch.BBMax;
+            Vector3 scale = ent.Scale;
+
+            float mindot = float.MaxValue;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = new Vector3(
+                    ((i & 1) == 0) ? bbmin.X : bbmax.X,
+                    ((i & 2) == 0) ? bbmin.Y : bbmax.Y,
+                    ((i & 4) == 0) ? bbmin.Z : bbmax.Z);
+                corner *= scale;
+                corner = ori.Multiply(corner);
+                float d = Vector3.Dot(corner, n);
+                if (d < mindot) mindot = d;
+            }
+            return -mindot;
+        }
+
 
         private void Widget_OnPositionChange(Vector3 newpos, Vector3 oldpos)
         {
             //called during UpdateWidgets()
+
+            if (TrySurfaceSnapDrag()) return; //handles position, rotation and widget display sync itself
 
             newpos = SnapPosition(newpos);
 
@@ -2385,6 +2524,97 @@ namespace CodeWalker
         public SpaceRayIntersectResult Raycast(Ray ray)
         {
             return space.RayIntersect(ray, float.MaxValue, collisionmeshlayers);
+        }
+
+        public SpaceRayIntersectResult RaycastExcluding(Ray ray, YmapEntityDef exclude, int maxIterations = 4)
+        {
+            //raycast the world, ignoring hits against the given entity (and anything inside its
+            //bounding box, in case the raycast can't tell it apart from another instance of the
+            //same edited entity - eg a project-modified copy of a game ymap entity).
+            BoundingBox? excludebb = null;
+            if (exclude != null)
+            {
+                var margin = new Vector3(0.05f, 0.05f, 0.05f);
+                excludebb = new BoundingBox(exclude.BBMin - margin, exclude.BBMax + margin);
+            }
+
+            for (int i = 0; i < maxIterations; i++)
+            {
+                var res = space.RayIntersect(ray, float.MaxValue, collisionmeshlayers, exclude);
+
+                if (ProjectForm != null)
+                {
+                    ProjectForm.RaycastProjectEntities(space, ref ray, ref res, exclude);
+                }
+
+                if (!res.Hit)
+                {
+                    return res; //no hit at all (this also carries TestComplete through)
+                }
+
+                bool rejected = (res.HitEntity == exclude);
+                if (!rejected && excludebb.HasValue)
+                {
+                    var bb = excludebb.Value;
+                    var p = res.Position;
+                    if ((p.X >= bb.Minimum.X) && (p.X <= bb.Maximum.X) &&
+                        (p.Y >= bb.Minimum.Y) && (p.Y <= bb.Maximum.Y) &&
+                        (p.Z >= bb.Minimum.Z) && (p.Z <= bb.Maximum.Z))
+                    {
+                        rejected = true;
+                    }
+                }
+
+                if (!rejected)
+                {
+                    return res;
+                }
+
+                //push the ray origin past the excluded bounding box and try again
+                if (!excludebb.HasValue)
+                {
+                    break; //can't determine where to restart the ray from - give up
+                }
+
+                //find the far intersection distance (Ray.Intersects only gives the near one)
+                float fardist = GetBoxFarIntersectDistance(ray, excludebb.Value);
+                if (fardist <= 0.0f)
+                {
+                    break;
+                }
+
+                ray.Position = ray.Position + ray.Direction * (fardist + 0.01f);
+            }
+
+            var empty = new SpaceRayIntersectResult();
+            empty.HitDist = float.MaxValue;
+            empty.Hit = false;
+            empty.TestComplete = true;
+            return empty;
+        }
+
+        private static float GetBoxFarIntersectDistance(Ray ray, BoundingBox box)
+        {
+            float tmin = float.NegativeInfinity;
+            float tmax = float.PositiveInfinity;
+            for (int a = 0; a < 3; a++)
+            {
+                float o = (a == 0) ? ray.Position.X : (a == 1) ? ray.Position.Y : ray.Position.Z;
+                float d = (a == 0) ? ray.Direction.X : (a == 1) ? ray.Direction.Y : ray.Direction.Z;
+                float mn = (a == 0) ? box.Minimum.X : (a == 1) ? box.Minimum.Y : box.Minimum.Z;
+                float mx = (a == 0) ? box.Maximum.X : (a == 1) ? box.Maximum.Y : box.Maximum.Z;
+                if (Math.Abs(d) < 1e-9f)
+                {
+                    if ((o < mn) || (o > mx)) return -1.0f; //parallel and outside slab
+                    continue;
+                }
+                float t1 = (mn - o) / d;
+                float t2 = (mx - o) / d;
+                if (t1 > t2) { var t = t1; t1 = t2; t2 = t; }
+                tmin = Math.Max(tmin, t1);
+                tmax = Math.Min(tmax, t2);
+            }
+            return (tmin > tmax) ? -1.0f : tmax;
         }
 
         private void UpdateMouseHits()
@@ -4826,6 +5056,7 @@ namespace CodeWalker
             StatusBarCheckBox.Checked = s.ShowStatusBar;
             SnapGridSizeUpDown.Value = (decimal)s.SnapGridSize;
             SetRotationSnapping(s.SnapRotationDegrees);
+            SetSnapMode(Enum.IsDefined(typeof(WorldSnapMode), s.SnapMode) ? (WorldSnapMode)s.SnapMode : WorldSnapMode.None);
             TimeOfDayTrackBar.Value = s.TimeOfDay;
             LODLightsCheckBox.Checked = s.LODLights;
             WeatherComboBox.SelectedIndex = Math.Max(WeatherComboBox.FindString(s.Weather), 0);
@@ -4876,6 +5107,7 @@ namespace CodeWalker
             s.ShowStatusBar = StatusBarCheckBox.Checked;
             s.SnapRotationDegrees = (float)SnapAngleUpDown.Value;
             s.SnapGridSize = (float)SnapGridSizeUpDown.Value;
+            s.SnapMode = (int)SnapMode;
             s.LODLights = LODLightsCheckBox.Checked;
             s.NaturalAmbientLight = NaturalAmbientLightCheckBox.Checked;
             s.ArtificialAmbientLight = ArtificialAmbientLightCheckBox.Checked;
@@ -4955,16 +5187,36 @@ namespace CodeWalker
                 UndoStartRotation = Widget.Rotation;
                 UndoStartScale = Widget.Scale;
             }
+            SurfaceSnapRotated = false;
+            SurfaceSnapStartOrientation = Widget.Rotation;
         }
-        private void MarkUndoEnd(Widget w)
+        private void MarkUndoEnd(Widget w, WidgetMode? modeOverride = null)
         {
             if (!SelectedItem.CanMarkUndo()) return;
             TransformWidget tw = Widget as TransformWidget;
             UndoStep s = null;
             if (tw != null)
             {
-                s = SelectedItem.CreateUndoStep(tw.Mode, UndoStartPosition, UndoStartRotation, UndoStartScale, this, EditEntityPivot);
+                var mode = modeOverride ?? tw.Mode;
+                if (SurfaceSnapRotated && (mode == WidgetMode.Position))
+                {
+                    var rs = SelectedItem.CreateUndoStep(WidgetMode.Rotation, UndoStartPosition, UndoStartRotation, UndoStartScale, this, EditEntityPivot);
+                    var ps = SelectedItem.CreateUndoStep(WidgetMode.Position, UndoStartPosition, UndoStartRotation, UndoStartScale, this, EditEntityPivot);
+                    if ((rs != null) && (ps != null))
+                    {
+                        s = new CompositeUndoStep("Surface snap", rs, ps);
+                    }
+                    else
+                    {
+                        s = ps ?? rs;
+                    }
+                }
+                else
+                {
+                    s = SelectedItem.CreateUndoStep(mode, UndoStartPosition, UndoStartRotation, UndoStartScale, this, EditEntityPivot);
+                }
             }
+            SurfaceSnapRotated = false;
             if (s != null)
             {
                 RedoSteps.Clear();
@@ -5274,6 +5526,63 @@ namespace CodeWalker
                 SelectObject(ProjectForm.NewObject(CopiedItem, (CopiedItem.MultipleSelectionItems != null)));
             }
         }
+        private void AlignSelectionToHoveredObject()
+        {
+            //copies the orientation and pivot position of whatever entity the mouse is currently
+            //hovering onto the selected entity.
+
+            if (!MouseSelectEnabled)
+            {
+                UpdateStatus("Enable Mouse Select (C) to use Align to hovered object");
+                return;
+            }
+
+            var hit = LastMouseHit; //snapshot - CurMouseHit is being rewritten by the render/update loop
+            var refEnt = hit.EntityDef;
+            if (refEnt == null)
+            {
+                UpdateStatus("No object under the mouse cursor to align to");
+                return;
+            }
+
+            var selEnt = SelectedItem.EntityDef;
+            if (selEnt == null)
+            {
+                UpdateStatus("Select an entity first to align it to the hovered object");
+                return;
+            }
+            if (refEnt == selEnt) return; //aligning to itself is a no-op
+
+            if (SelectedItem.MultipleSelectionItems != null)
+            {
+                UpdateStatus("Align to hovered object only supports a single selected entity");
+                return;
+            }
+            if (!SelectedItem.CanMarkUndo()) return;
+
+            var targetOri = Quaternion.Normalize(Quaternion.Multiply(refEnt.Orientation, selEnt.PivotOrientation));
+            var targetPos = refEnt.Position + targetOri.Multiply(selEnt.PivotPosition);
+
+            MarkUndoStart(Widget);
+            SurfaceSnapRotated = true; //makes MarkUndoEnd combine position+rotation into one undo step
+
+            SelectedItem.SetRotation(targetOri, false);
+            SelectedItem.SetPosition(targetPos, false);
+            SelectedItem.UpdateGraphics(this);
+
+            Widget.Position = SelectedItem.WidgetPosition;
+            Widget.Rotation = SelectedItem.WidgetRotation;
+
+            if (ProjectForm != null)
+            {
+                ProjectForm.OnWorldSelectionModified(SelectedItem);
+            }
+
+            MarkUndoEnd(Widget, WidgetMode.Position);
+
+            UpdateStatus("Aligned selection to " + (refEnt.Archetype?.Name ?? refEnt._CEntityDef.archetypeName.ToString()));
+        }
+
         private void CloneItem()
         {
             if ((ProjectForm != null) && SelectedItem.CanCopyPaste)
@@ -5863,6 +6172,9 @@ namespace CodeWalker
                 case WorldSnapMode.Hybrid:
                     selItem = ToolbarSnapToGroundGridButton;
                     break;
+                case WorldSnapMode.Surface:
+                    selItem = ToolbarSnapToSurfaceButton;
+                    break;
             }
 
             if (selItem != null)
@@ -6154,6 +6466,7 @@ namespace CodeWalker
             MouseLastPoint = MouseDownPoint;
             Input.CtrlPressed = (ModifierKeys & Keys.Control) > 0;
             Input.ShiftPressed = (ModifierKeys & Keys.Shift) > 0;
+            Input.AltPressed = (ModifierKeys & Keys.Alt) > 0;
 
             if (ControlMode == WorldControlMode.Free && !ControlBrushEnabled)
             {
@@ -6242,6 +6555,7 @@ namespace CodeWalker
 
             Input.CtrlPressed = (ModifierKeys & Keys.Control) > 0;
             Input.ShiftPressed = (ModifierKeys & Keys.Shift) > 0;
+            Input.AltPressed = (ModifierKeys & Keys.Alt) > 0;
 
             lock (MouseControlSyncRoot)
             {
@@ -6258,6 +6572,7 @@ namespace CodeWalker
                     MarkUndoEnd(GrabbedWidget);
                     GrabbedWidget.IsDragging = false;
                     GrabbedWidget.Position = SelectedItem.WidgetPosition;//in case of any snapping, make sure widget is in correct position at the end
+                    GrabbedWidget.Rotation = SelectedItem.WidgetRotation;//in case surface snapping rotated it, sync fully now the drag is over
                     GrabbedWidget = null;
                 }
                 if ((e.Location == MouseDownPoint) && (MousedMarker == null))
@@ -6278,6 +6593,7 @@ namespace CodeWalker
 
             Input.CtrlPressed = (ModifierKeys & Keys.Control) > 0;
             Input.ShiftPressed = (ModifierKeys & Keys.Shift) > 0;
+            Input.AltPressed = (ModifierKeys & Keys.Alt) > 0;
 
             if (MouseInvert)
             {
@@ -6446,6 +6762,14 @@ namespace CodeWalker
 
         private void WorldForm_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.Menu)
+            {
+                //Alt is used to temporarily invert snapping; don't let it activate toolstrip mnemonics
+                //or steal keyboard focus, especially mid-drag.
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
+
             if (ActiveControl is TextBox)
             {
                 var tb = ActiveControl as TextBox;
@@ -6520,6 +6844,10 @@ namespace CodeWalker
                     if (k == Keys.Delete)
                     {
                         DeleteItem();
+                    }
+                    if (k == kb.AlignToHovered)
+                    {
+                        AlignSelectionToHoveredObject();
                     }
                     if (SelectionMode == MapSelectionMode.Path)
                     {
@@ -7757,6 +8085,16 @@ namespace CodeWalker
             SetSnapMode(WorldSnapMode.Hybrid);
         }
 
+        private void ToolbarSnapToSurfaceButton_Click(object sender, EventArgs e)
+        {
+            SetSnapMode(WorldSnapMode.Surface);
+        }
+
+        private void ToolbarAlignToHoveredButton_Click(object sender, EventArgs e)
+        {
+            AlignSelectionToHoveredObject();
+        }
+
         private void ToolbarRotationSnappingOffButton_Click(object sender, EventArgs e)
         {
             SetRotationSnapping(0);
@@ -8034,6 +8372,7 @@ namespace CodeWalker
         Grid = 1,
         Ground = 2,
         Hybrid = 3,
+        Surface = 4,
     }
 
 }

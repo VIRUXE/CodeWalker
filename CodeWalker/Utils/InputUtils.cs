@@ -46,6 +46,7 @@ namespace CodeWalker
 
         public bool CtrlPressed = false;
         public bool ShiftPressed = false;
+        public bool AltPressed = false;
 
 
 
@@ -121,6 +122,7 @@ namespace CodeWalker
             var k = e.KeyCode;
             CtrlPressed = (e.Modifiers & Keys.Control) > 0;
             ShiftPressed = (e.Modifiers & Keys.Shift) > 0;
+            AltPressed = (e.Modifiers & Keys.Alt) > 0;
 
             //enablemove = enablemove && (!ctrl);
 
@@ -144,6 +146,7 @@ namespace CodeWalker
         {
             CtrlPressed = (e.Modifiers & Keys.Control) > 0;
             ShiftPressed = (e.Modifiers & Keys.Shift) > 0;
+            AltPressed = (e.Modifiers & Keys.Alt) > 0;
 
             var k = e.KeyCode;
             if (k == keyBindings.MoveForward) kbmovefwd = false;
@@ -260,6 +263,7 @@ namespace CodeWalker
         public Keys EditScale = Keys.R;
         public Keys Jump = Keys.Space; //for control mode
         public Keys FirstPerson = Keys.P;
+        public Keys AlignToHovered = Keys.G;
 
         public KeyBindings(StringCollection sc)
         {
@@ -294,6 +298,7 @@ namespace CodeWalker
                 case "Edit Rotation": EditRotation = k; break;
                 case "Edit Scale": EditScale = k; break;
                 case "First Person Mode": FirstPerson = k; break;
+                case "Align To Hovered Object": AlignToHovered = k; break;
             }
         }
 
@@ -315,6 +320,7 @@ namespace CodeWalker
             sc.Add(GetSettingItem("Edit Rotation", EditRotation));
             sc.Add(GetSettingItem("Edit Scale", EditScale));
             sc.Add(GetSettingItem("First Person Mode", FirstPerson));
+            sc.Add(GetSettingItem("Align To Hovered Object", AlignToHovered));
             return sc;
         }
 

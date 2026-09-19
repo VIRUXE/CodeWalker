@@ -277,10 +277,12 @@ namespace CodeWalker
             this.ToolbarTransformSpaceButton = new System.Windows.Forms.ToolStripSplitButton();
             this.ToolbarObjectSpaceButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarWorldSpaceButton = new System.Windows.Forms.ToolStripMenuItem();
+            this.ToolbarAlignToHoveredButton = new System.Windows.Forms.ToolStripButton();
             this.ToolbarSnapButton = new CodeWalker.WinForms.ToolStripSplitButtonFix();
             this.ToolbarSnapToGroundButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarSnapToGridButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarSnapToGroundGridButton = new System.Windows.Forms.ToolStripMenuItem();
+            this.ToolbarSnapToSurfaceButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarSnapGridSizeButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarRotationSnappingButton = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolbarRotationSnappingOffButton = new System.Windows.Forms.ToolStripMenuItem();
@@ -2912,6 +2914,7 @@ namespace CodeWalker
             this.ToolbarScaleButton,
             this.ToolbarTransformSpaceButton,
             this.ToolbarSnapButton,
+            this.ToolbarAlignToHoveredButton,
             this.toolStripSeparator2,
             this.ToolbarUndoButton,
             this.ToolbarRedoButton,
@@ -3293,7 +3296,18 @@ namespace CodeWalker
             this.ToolbarWorldSpaceButton.Size = new System.Drawing.Size(142, 22);
             this.ToolbarWorldSpaceButton.Text = "World space";
             this.ToolbarWorldSpaceButton.Click += new System.EventHandler(this.ToolbarWorldSpaceButton_Click);
-            // 
+            //
+            // ToolbarAlignToHoveredButton
+            //
+            this.ToolbarAlignToHoveredButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.ToolbarAlignToHoveredButton.Image = ((System.Drawing.Image)(resources.GetObject("ToolbarObjectSpaceButton.Image")));
+            this.ToolbarAlignToHoveredButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.ToolbarAlignToHoveredButton.Name = "ToolbarAlignToHoveredButton";
+            this.ToolbarAlignToHoveredButton.Size = new System.Drawing.Size(23, 22);
+            this.ToolbarAlignToHoveredButton.Text = "Align to hovered object";
+            this.ToolbarAlignToHoveredButton.ToolTipText = "Align selection to object under cursor (G)";
+            this.ToolbarAlignToHoveredButton.Click += new System.EventHandler(this.ToolbarAlignToHoveredButton_Click);
+            //
             // ToolbarSnapButton
             // 
             this.ToolbarSnapButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
@@ -3301,6 +3315,7 @@ namespace CodeWalker
             this.ToolbarSnapToGroundButton,
             this.ToolbarSnapToGridButton,
             this.ToolbarSnapToGroundGridButton,
+            this.ToolbarSnapToSurfaceButton,
             this.ToolbarSnapGridSizeButton,
             this.ToolbarRotationSnappingButton});
             this.ToolbarSnapButton.Image = ((System.Drawing.Image)(resources.GetObject("ToolbarSnapButton.Image")));
@@ -3334,7 +3349,16 @@ namespace CodeWalker
             this.ToolbarSnapToGroundGridButton.Size = new System.Drawing.Size(205, 22);
             this.ToolbarSnapToGroundGridButton.Text = "Snap to Grid and Ground";
             this.ToolbarSnapToGroundGridButton.Click += new System.EventHandler(this.ToolbarSnapToGroundGridButton_Click);
-            // 
+            //
+            // ToolbarSnapToSurfaceButton
+            //
+            this.ToolbarSnapToSurfaceButton.Image = ((System.Drawing.Image)(resources.GetObject("ToolbarSnapToGroundButton.Image")));
+            this.ToolbarSnapToSurfaceButton.Name = "ToolbarSnapToSurfaceButton";
+            this.ToolbarSnapToSurfaceButton.Size = new System.Drawing.Size(205, 22);
+            this.ToolbarSnapToSurfaceButton.Text = "Snap to Surface";
+            this.ToolbarSnapToSurfaceButton.ToolTipText = "Align dragged object to the surface under the cursor (walls, ramps, roofs)";
+            this.ToolbarSnapToSurfaceButton.Click += new System.EventHandler(this.ToolbarSnapToSurfaceButton_Click);
+            //
             // ToolbarSnapGridSizeButton
             // 
             this.ToolbarSnapGridSizeButton.Name = "ToolbarSnapGridSizeButton";
@@ -3943,6 +3967,8 @@ namespace CodeWalker
         private System.Windows.Forms.ToolStripMenuItem ToolbarSnapToGroundButton;
         private System.Windows.Forms.ToolStripMenuItem ToolbarSnapToGridButton;
         private System.Windows.Forms.ToolStripMenuItem ToolbarSnapToGroundGridButton;
+        private System.Windows.Forms.ToolStripMenuItem ToolbarSnapToSurfaceButton;
+        private System.Windows.Forms.ToolStripButton ToolbarAlignToHoveredButton;
         private System.Windows.Forms.NumericUpDown SnapGridSizeUpDown;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.CheckBox RenderEntitiesCheckBox;
